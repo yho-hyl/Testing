@@ -1,0 +1,38 @@
+[gd_scene load_steps=4 format=3 uid="uid://b2k8dso1bux1c"]
+
+[ext_resource type="Texture2D" uid="uid://bwikpw4va3mig" path="res://icon.png" id="1_jf2o1"]
+
+[sub_resource type="GDScript" id="GDScript_dfa51"]
+script/source = "extends Area2D
+
+func _ready():
+	var rng := RandomNumberGenerator.new()
+
+	var width = get_viewport().get_visible_rect().size[0]
+	var random_x = rng.randi_range(0,width)
+	var random_y = rng.randi_range(-150,-50)
+	position = Vector2(random_x,random_y)
+	
+func _process(delta):
+	position += Vector2(0,1.0) * 20 * delta
+
+func _on_body_entered(body):
+	print(\"body entered\")
+	print(body)
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dfa51"]
+size = Vector2(64, 64)
+
+[node name="Obstical" type="Area2D"]
+script = SubResource("GDScript_dfa51")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(36, 35)
+texture = ExtResource("1_jf2o1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(36, 35)
+shape = SubResource("RectangleShape2D_dfa51")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

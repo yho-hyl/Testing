@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://bfe3nkgh0yl61"]
+
+[ext_resource type="PackedScene" uid="uid://drls64n4k4dxv" path="res://long_obstical.tscn" id="1_xtkfx"]
+[ext_resource type="PackedScene" uid="uid://bfe3nkgh0yl61" path="res://obstical.tscn" id="2_34ytn"]
+
+[node name="Obstical" type="Node2D"]
+
+[node name="Obstical" parent="." instance=ExtResource("2_34ytn")]
+
+[node name="Long obstical" parent="." instance=ExtResource("1_xtkfx")]

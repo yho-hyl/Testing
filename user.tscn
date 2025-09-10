@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://dgru5ucggl0gx"]
+
+[ext_resource type="Script" uid="uid://dbmcamlo4yufs" path="res://user.gd" id="1_mwt1v"]
+[ext_resource type="Texture2D" uid="uid://0ctllo0b4eib" path="res://Screenshot 2025-09-10 123101.png" id="2_7np2n"]
+
+[node name="User" type="CharacterBody2D"]
+position = Vector2(332, 157)
+script = ExtResource("1_mwt1v")
+
+[node name="Character" type="Sprite2D" parent="."]
+position = Vector2(1.43051e-06, -0.999998)
+scale = Vector2(0.116505, 0.272727)
+texture = ExtResource("2_7np2n")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+position = Vector2(-26, -22)
+scale = Vector2(0.201913, 0.209397)
+polygon = PackedVector2Array(69.3369, 42.9806, 188.2, 42.9806, 188.2, 157.595, 69.3369, 157.595)

@@ -1,0 +1,81 @@
+[gd_scene load_steps=11 format=3 uid="uid://cci4d240wfhi2"]
+
+[ext_resource type="Script" uid="uid://dm2864hvd7jlh" path="res://background.gd" id="1_eq6nc"]
+[ext_resource type="Texture2D" uid="uid://fd61gwlkwrbi" path="res://istockphoto-1408772675-612x612.jpg" id="1_i7s6n"]
+[ext_resource type="PackedScene" uid="uid://bfe3nkgh0yl61" path="res://obstical.tscn" id="1_splo0"]
+[ext_resource type="PackedScene" uid="uid://dgru5ucggl0gx" path="res://user.tscn" id="1_xehqc"]
+[ext_resource type="Script" uid="uid://dhcjwfg341wfq" path="res://obstical.gd" id="5_eq6nc"]
+[ext_resource type="PackedScene" uid="uid://drls64n4k4dxv" path="res://long_obstical.tscn" id="6_bpugw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i7s6n"]
+size = Vector2(20, 358)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xehqc"]
+size = Vector2(652, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_splo0"]
+size = Vector2(652, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eq6nc"]
+size = Vector2(20, 358)
+
+[node name="Background" type="Node2D"]
+script = ExtResource("1_eq6nc")
+
+[node name="BG-Image" type="Sprite2D" parent="."]
+position = Vector2(306, 159)
+texture = ExtResource("1_i7s6n")
+
+[node name="User" parent="." instance=ExtResource("1_xehqc")]
+position = Vector2(253, 147)
+floor_max_angle = 0.0
+safe_margin = 1.0
+
+[node name="Obstical" parent="." instance=ExtResource("1_splo0")]
+position = Vector2(276, 122)
+script = ExtResource("5_eq6nc")
+speed = 100.0
+
+[node name="Long obstical" parent="." instance=ExtResource("6_bpugw")]
+position = Vector2(44, -53)
+
+[node name="Boarders" type="Node2D" parent="."]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Boarders"]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Boarders/StaticBody2D"]
+modulate = Color(0.301961, 0.301961, 0.301961, 1)
+self_modulate = Color(0.301961, 0.301961, 0.301961, 1)
+position = Vector2(-10, 159)
+shape = SubResource("RectangleShape2D_i7s6n")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Boarders"]
+modulate = Color(0.145098, 0.168627, 0.203922, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boarders/StaticBody2D2"]
+modulate = Color(0.301961, 0.301961, 0.301961, 1)
+self_modulate = Color(0.301961, 0.301961, 0.301961, 1)
+position = Vector2(306, 328)
+shape = SubResource("RectangleShape2D_xehqc")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="Boarders"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boarders/StaticBody2D3"]
+modulate = Color(0.301961, 0.301961, 0.301961, 1)
+self_modulate = Color(0.301961, 0.301961, 0.301961, 1)
+position = Vector2(306, -10)
+shape = SubResource("RectangleShape2D_splo0")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="Boarders"]
+position = Vector2(232, 151)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boarders/StaticBody2D4"]
+modulate = Color(0.301961, 0.301961, 0.301961, 1)
+self_modulate = Color(0.301961, 0.301961, 0.301961, 1)
+position = Vector2(390, 8)
+shape = SubResource("RectangleShape2D_eq6nc")
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
